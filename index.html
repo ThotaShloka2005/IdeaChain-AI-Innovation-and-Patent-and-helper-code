@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="left">
+        <button id="menuBtn" class="icon-btn">☰</button>
+      </div>
+      <div class="title">IdeaChain-AI</div>
+      <div class="right">
+        <button id="walletQuick" class="icon-btn">💳</button>
+      </div>
+    </header>
+
+    <aside id="drawer" class="drawer">
+      <div class="drawer-header">
+        <div class="avatar">IA</div>
+        <div>
+          <div class="name">Guest</div>
+          <div class="small">No account</div>
+        </div>
+      </div>
+      <nav class="drawer-nav">
+        <button class="nav-item" data-page="home">Home</button>
+        <button class="nav-item" data-page="services">Services</button>
+        <button class="nav-item" data-page="saved">Saved Ideas</button>
+        <button class="nav-item" data-page="wallet">Wallet</button>
+        <button class="nav-item" data-page="profile">Profile</button>
+      </nav>
+      <div class="drawer-footer small">IdeaChain-AI • Demo App</div>
+    </aside>
+
+    <main class="main">
+      <section id="page-home" class="page active">
+        <div class="card hero">
+          <h2>Welcome to IdeaChain-AI</h2>
+          <p class="muted">Generate innovations, check patents and save ideas — all in one app.</p>
+          <div class="home-actions">
+            <button class="primary" data-page="services">Generate Idea</button>
+            <button class="secondary" data-page="saved">Saved Ideas</button>
+          </div>
+        </div>
+
+        <div class="card grid">
+          <div class="tile" data-page="services">
+            <div class="tile-icon">🤖</div>
+            <div class="tile-title">AI Idea Generator</div>
+            <div class="tile-sub">Improve ideas, get roadmaps</div>
+          </div>
+          <div class="tile" data-page="services">
+            <div class="tile-icon">🔍</div>
+            <div class="tile-title">Patent Search</div>
+            <div class="tile-sub">Quick patent lookup</div>
+          </div>
+          <div class="tile" data-page="wallet">
+            <div class="tile-icon">💳</div>
+            <div class="tile-title">Wallet</div>
+            <div class="tile-sub">Mock credits & history</div>
+          </div>
+          <div class="tile" data-page="profile">
+            <div class="tile-icon">⚙️</div>
+            <div class="tile-title">Settings</div>
+            <div class="tile-sub">API key & mock mode</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Saved Ideas</h3>
+          <ul id="recentList" class="list muted">No saved ideas yet.</ul>
+        </div>
+      </section>
+
+      <section id="page-services" class="page">
+        <div class="card">
+          <h3>AI Idea Generator</h3>
+          <textarea id="ideaInput" placeholder="Type your idea or problem..."></textarea>
+          <div class="row">
+            <button id="generateBtn" class="primary">Generate</button>
+            <button id="saveBtn" class="secondary">Save Idea</button>
+          </div>
+          <div id="genStatus" class="muted small"></div>
+          <div id="genOutput" class="output"></div>
+        </div>
+
+        <div class="card">
+          <h3>Patent Quick Search</h3>
+          <input id="patentQuery" placeholder="Search patents (simple lookup)"/>
+          <div class="row">
+            <button id="patentBtn" class="primary">Search</button>
+            <button id="patentMockBtn" class="secondary">Mock Results</button>
+          </div>
+          <ul id="patentResults" class="list muted"></ul>
+        </div>
+      </section>
+
+      <section id="page-saved" class="page">
+        <div class="card">
+          <h3>Saved Ideas</h3>
+          <ul id="savedList" class="list"></ul>
+        </div>
+      </section>
+
+      <section id="page-wallet" class="page">
+        <div class="card">
+          <h3>Wallet</h3>
+          <div class="wallet-amount">Credits: <span id="walletCredits">50</span></div>
+          <div class="row">
+            <button id="buyCredits" class="primary">Buy +50 (Mock)</button>
+            <button id="spendCredit" class="secondary">Use 1 Credit</button>
+          </div>
+          <h4>Transactions</h4>
+          <ul id="txList" class="list muted"></ul>
+        </div>
+      </section>
+
+      <section id="page-profile" class="page">
+        <div class="card">
+          <h3>Profile & Settings</h3>
+          <label class="small">OpenAI API Key (optional)</label>
+          <input id="apiKey" placeholder="sk-..." />
+          <label class="small">Use Mock Mode (safe for demos)</label>
+          <input type="checkbox" id="mockToggle"/> <span class="muted small">Enable mock responses</span>
+          <div class="row" style="margin-top:12px;">
+            <button id="saveSettings" class="primary">Save Settings</button>
+            <button id="clearStorage" class="secondary">Clear Saved Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="bnav active" data-page="home">Home</button>
+      <button class="bnav" data-page="services">Services</button>
+      <button class="bnav" data-page="saved">Saved</button>
+      <button class="bnav" data-page="wallet">Wallet</button>
+      <button class="bnav" data-page="profile">Profile</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
